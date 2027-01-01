@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  if (window.dublado_ptbr_ready) return;
+  window.dublado_ptbr_ready = true;
+  var VERSION = '2.0.0';
   var PROXY = 'https://lampa-dublado.lobobg8.workers.dev/torbox';
   var TORRENTIO = 'https://torrentio.strem.fun/brazuca/stream/';
   var currentId = null, currentType = 'movie';
@@ -21,7 +24,7 @@
   }
   function tb(path, opts) {
     opts = opts || {};
-    opts.headers = Object.assign({ 'Authorization': 'Bearer ' + key() }, opts.headers || {});
+    opts.headers = Object.assign(key() ? { 'Authorization': 'Bearer ' + key() } : {}, opts.headers || {});
     return fetch(PROXY + path, opts).then(function (r) { return r.json(); });
   }
   function magnet(hash, name) {
