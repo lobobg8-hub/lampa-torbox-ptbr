@@ -8,7 +8,6 @@ Plugins do Lampa para conteúdo dublado em português brasileiro, via TorBox.
 |---|---|
 | Dublado PT-BR | `https://lampa-dublado.lobobg8.workers.dev/plugin.js` |
 | Fontes (agregador) | `https://lampa-fontes.lobobg8.workers.dev/plugin.js` |
-| Zoom 72% | `https://lampa-zoom.lobobg8.workers.dev/zoom.js` |
 | TorBox (terceiro) | `https://slonce70.github.io/addon_lampa_torbox/torbox-lampa-plugin.js` |
 
 No plugin TorBox de terceiro, em Configurações dele: chave API do TorBox +
