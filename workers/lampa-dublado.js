@@ -6,7 +6,7 @@ const CORS = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"
 export default { async fetch(req) {
   const u = new URL(req.url);
   if (req.method === "OPTIONS") return new Response(null, {headers: CORS});
-  if (u.pathname === "/plugin.js" || u.pathname === "/") {
+  if ((u.pathname === "/plugin.js" || u.pathname === "/") && !u.searchParams.get("url")) {
     const r = await fetch(PLUGIN_URL, {cf: {cacheTtl: 60}});
     return new Response(await r.text(), {headers: {...CORS, "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "no-store"}});
   }
