@@ -2,7 +2,7 @@
   'use strict';
   if (window.dublado_ptbr_ready) return;
   window.dublado_ptbr_ready = true;
-  var VERSION = '2.0.0';
+  var VERSION = '2.1.0';
   var PROXY = 'https://lampa-dublado.lobobg8.workers.dev/torbox';
   var TORRENTIO = 'https://torrentio.strem.fun/brazuca/stream/';
   var currentId = null, currentType = 'movie';
@@ -96,18 +96,26 @@
           });
           var list = streams; // todas as opções, PT-BR primeiro no score
           function seeds(x) { var m = /👤\s*(\d+)/.exec(x.title || ''); return m ? parseInt(m[1]) : 0; }
+          // Classificacao PT-BR em 5 niveis: legenda nunca conta como dublado.
+          function nivel(x) {
+            var t = x.title || '';
+            var pt = /pt[- ]?br|portugu[eê]s brasileiro|brazilian portuguese|🇧🇷/i.test(t);
+            if (/dublado/i.test(t)) return 1;
+            if (/dual/i.test(t) && (pt || /portugu/i.test(t))) return 2;
+            if (/dual/i.test(t) || /portugu|áudio portugu|🇵🇹/i.test(t)) return 3;
+            if (/legenda|subtitle|subtitles|\bSUB\b/i.test(t) && (pt || /portugu/i.test(t))) return 4;
+            return 5;
+          }
+          var ROTULO = {1:'[DUBLADO]',2:'[DUAL PT-BR]',3:'[PT?]',4:'[LEG PT-BR]',5:'[?]'};
           function score(x) {
             var t = x.title || '', sc = seeds(x);
             if (/1080p/i.test(t)) sc += 1000;
             if (/2160p|4k/i.test(t)) sc += 600;
-            if (/dublado/i.test(t)) sc += 500;
-            if (/dual/i.test(t)) sc += 400;
-            if (/portugu|🇵🇹/i.test(t)) sc += 300;
-            if (/\bAAC\b|2\.0/i.test(t)) sc += 250; // AAC toca em qualquer player
-            if (/\bDTS\b/i.test(t)) sc -= 200; // DTS costuma ficar sem áudio no navegador/TV
+            if (/\bAAC\b|2\.0/i.test(t)) sc += 250;
+            if (/\bDTS\b/i.test(t)) sc -= 200;
             return sc;
           }
-          list.sort(function (a, b) { return score(b) - score(a); });
+          list.sort(function (a, b) { return nivel(a) - nivel(b) || score(b) - score(a); });
           list = list.slice(0, 50);
           if (!list.length) { Lampa.Noty.show('Nenhum stream PT-BR encontrado'); return; }
           var title = movie.title || movie.name || '';
@@ -117,7 +125,7 @@
               items: list.map(function (x) {
                 var lines = (x.title || '').split('\n');
                 var codec = /\bAAC\b/i.test(x.title||'') ? ' [AAC]' : /\bDTS\b/i.test(x.title||'') ? ' [DTS sem áudio?]' : /\b(AC3|DDP|EAC3)\b/i.test(x.title||'') ? ' [AC3]' : '';
-                return { title: (cached && cached[x.infoHash.toLowerCase()] ? '⚡ ' : '☁️ ') + lines[0] + codec + (lines[1] ? ' — ' + lines[1] : ''), stream: x };
+                return { title: (cached && cached[x.infoHash.toLowerCase()] ? '⚡ ' : '☁️ ') + ROTULO[nivel(x)] + ' ' + lines[0] + codec + (lines[1] ? ' — ' + lines[1] : ''), stream: x };
               }),
               onSelect: function (item) {
                 Lampa.Select.close();
@@ -139,7 +147,7 @@
                 if (r && r.data) Object.keys(r.data).forEach(function (h) { if (r.data[h]) cached[h.toLowerCase()] = 1; });
                 list.sort(function (a, b) {
                   var ca = cached[a.infoHash.toLowerCase()] ? 1 : 0, cb = cached[b.infoHash.toLowerCase()] ? 1 : 0;
-                  return cb - ca || score(b) - score(a);
+                  return nivel(a) - nivel(b) || cb - ca || score(b) - score(a);
                 });
                 render(cached);
               })
