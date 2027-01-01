@@ -102,8 +102,8 @@
             var pt = /pt[- ]?br|portugu[eê]s brasileiro|brazilian portuguese|🇧🇷/i.test(t);
             if (/dublado/i.test(t)) return 1;
             if (/dual/i.test(t) && (pt || /portugu/i.test(t))) return 2;
-            if (/dual/i.test(t) || /portugu|áudio portugu|🇵🇹/i.test(t)) return 3;
             if (/legenda|subtitle|subtitles|\bSUB\b/i.test(t) && (pt || /portugu/i.test(t))) return 4;
+            if (/dual/i.test(t) || /portugu|áudio portugu|🇵🇹/i.test(t)) return 3;
             return 5;
           }
           var ROTULO = {1:'[DUBLADO]',2:'[DUAL PT-BR]',3:'[PT?]',4:'[LEG PT-BR]',5:'[?]'};
