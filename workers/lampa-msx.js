@@ -15,12 +15,12 @@ export default { async fetch(req){
     headline:"Lampa PT-BR",
     menu:[{
       icon:"movie", label:"Assistir",
-      data:{items:[
-        {label:"Abrir Lampa (Dublado PT-BR)", action:"link:https://lampa.mx"},
-        {label:"Plugin Dublado PT-BR (URL da extensao)", action:"link:https://lampa-dublado.lobobg8.workers.dev/plugin.js"},
-        {label:"Saude do Worker", action:"link:https://lampa-dublado.lobobg8.workers.dev/health"},
-        {label:"Repositorio GitHub", action:"link:https://github.com/lobobg8-hub/lampa-torbox-ptbr"}
-      ]}
+      data:{pages:[{items:[
+        {type:"button",icon:"play-circle-outline",layout:"0,0,6,3",label:"Abrir Lampa (Dublado PT-BR)",action:"link:https://lampa.mx"},
+        {type:"button",icon:"extension",layout:"6,0,6,3",label:"Plugin Dublado PT-BR",action:"link:https://lampa-dublado.lobobg8.workers.dev/plugin.js"},
+        {type:"button",icon:"favorite",layout:"0,3,6,3",label:"Saude do Worker",action:"link:https://lampa-dublado.lobobg8.workers.dev/health"},
+        {type:"button",icon:"code",layout:"6,3,6,3",label:"Repositorio GitHub",action:"link:https://github.com/lobobg8-hub/lampa-torbox-ptbr"}
+      ]}]}
     }]
   });
   return json({name:"lampa-msx",start:"/msx/start.json",menu:"/msx/menu.json"});
